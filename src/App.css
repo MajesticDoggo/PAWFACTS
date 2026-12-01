@@ -70,6 +70,14 @@
   }
 }
 
+#center img{
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
 #next-steps {
   display: flex;
   border-top: 1px solid var(--border);
