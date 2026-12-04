@@ -22,11 +22,7 @@ function App() {
   const [loadedBreeds, setloadedBreeds] = useState([]);
   const [breedImage, setBreedImage] = useState([null]); 
   const [imageLoading, setImageLoading] = useState(true);
-  
- 
 
- 
-  
   //Next breed button
   function handleNextBreed() {
     const randomBreed = getRandomBreed(loadedBreeds);
@@ -71,54 +67,70 @@ function App() {
 }, [currentBreed]);
 
   return (
-    <>
+  <>
+   <header
+      className="header"
+    >
+      <div style={{
+        fontFamily: 'Impact',
+        letterSpacing: '1px',
+        color: 'white',
+        fontSize: '120%',
+        backgroundColor: 'rgba(15, 15, 15, 0.1)',
+        width: '100%',
+        backdropFilter: 'blur(10px)',
+        WebkitBackDropFilter: 'blur(10px)'
+        }}>
+          PAWFACTS
+      </div>
+    </header>
       <section id="center">
-        {/* A loading section for the user */}
-        <div>
-          <h1>Your Breed</h1>
-          <h1>{currentBreed?.name ?? "Loading breed..."}</h1>
-        </div>
+          {/* A loading section for the user */}
+            <div>
+              <h1>Your Breed</h1>
+              <h1>{currentBreed?.name ?? "Loading breed..."}</h1>
+            </div>
 
-        {/* Image */}
-        <div>
-           {imageLoading ? (
-            <p>Loading image...</p>
-            ) : breedImage ? (
-              <img src={breedImage} alt="Dog breed" />
-            ) : (
-              <p>No image available for this breed.</p>
-            )}
+          {/* Image */}
+            <div>
+              {imageLoading ? (
+                <p>Loading image...</p>
+                ) : breedImage ? (
+                  <img src={breedImage} alt="Dog breed" />
+                ) : (
+                  <p>No image available for this breed.</p>
+                )}
 
-        </div>
+            </div>
         
-        {/* Description */}
-        <div className='Fact'>{currentBreed?.description ?? "..."}</div>
-        <div className="Counters">
-          <p> Pet Count: {count} </p>
-          <p> Amount of Breeds Seen: {breedCount} </p>
-        </div>
+          {/* Description */}
+            <div className='Fact'>{currentBreed?.description ?? "..."}</div>
+              <div className="Counters">
+              <p> Pet Count: {count} </p>
+              <p> Amount of Breeds Seen: {breedCount} </p>
+            </div>
         
-        {/* DOG ID */}
-        <p>ID: {currentBreed?.id ?? ''}</p>
+          {/* DOG ID */}
+            <p>ID: {currentBreed?.id ?? ''}</p>
         
-        {/* PET, RESET, NEXT Buttons */}
-        <div className="button-container">
-          <button onClick={() => { 
-            handlePetCount(setCount);
-            playBark();
-          }}>
-            Pet Dog
-          </button>
-          <button onClick={()=> handleReset(setCount, setBreedCount)}> Reset Stats</button>
-          <button
-            onClick={handleNextBreed}
-            disabled={loadedBreeds.length === 0}
-          >
-          Next Breed
-        </button>
-        </div>
+          {/* PET, RESET, NEXT Buttons */}
+            <div className="button-container">
+              <button onClick={() => { 
+                handlePetCount(setCount);
+                playBark();
+                }}>
+                Pet Dog
+              </button>
+              <button onClick={()=> handleReset(setCount, setBreedCount)}> Reset Stats</button>
+              <button
+                onClick={handleNextBreed}
+                disabled={loadedBreeds.length === 0}
+              >
+                Next Breed
+              </button>
+            </div>
       </section>  
-    </>
+  </>
   )
 }
 
